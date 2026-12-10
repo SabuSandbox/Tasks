@@ -43,6 +43,22 @@ Open the site and select **Sign in to sync**. Any tasks already on that device a
 
 The app opens full screen with the galaxy icon. If Google sign-in doesn't open in the iPhone home-screen app, use email and password instead, or sign in once in Safari.
 
+## Attachments
+
+Double-tap in a task's text box and tap the paperclip to attach files, a whole folder, or a link (for example a Google Drive or OneDrive folder).
+
+- Files are kept on the device straight away, so they work offline.
+- Once you're signed in to sync, they're also uploaded to your Firebase database and open on your other devices. This uses Firestore, so it works on the free plan with no Firebase Storage set-up.
+- Each file can be up to 10 MB, and a folder up to 60 files. For anything bigger, attach a link instead.
+- If you set up sync before attachments were added, paste the new `firestore.rules` into the Rules tab again and select **Publish**, so attachments are allowed.
+
+## Calendar and reminders
+
+- Type a time in a task, like "Call with CA tomorrow at 3pm", and the editor offers to add it to your schedule. You can also double-tap the text and tap the calendar icon to set the date, start and end time, mark it as a meeting, and choose reminders.
+- The **Calendar** button above the list shows a month view. Tap a day to see what's scheduled.
+- **Reminders 10 and 5 minutes before** appear as a banner with a chime whenever the app is open. Tap **Turn on reminders** in the calendar to also get system notifications while the app is open or in the background.
+- **When the app is fully closed**, a web app can't wake itself up to notify you. For alerts you can count on, open a task and tap **Add to phone calendar** (or **Add upcoming to phone calendar** in the calendar view). This adds the event to your phone's calendar with alarms 10 and 5 minutes before. **Google Calendar** opens the event in Google Calendar, which uses your default Google reminders.
+
 ## Weather
 
 On GitHub Pages, the weather card loads live conditions from Open-Meteo (free, no key needed) for your location. The browser asks to use your location once. If you say no, it shows weather for New Delhi.
