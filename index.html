@@ -144,13 +144,13 @@ textarea{width:100%;resize:vertical}
 <style>
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .sw{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.face{position:relative;z-index:1;padding:14px 6px;touch-action:pan-y;transition:transform .22s ease;cursor:pointer;user-select:none;-webkit-user-select:none;outline:none}
+.face{position:relative;z-index:1;padding:14px 6px;touch-action:pan-y;transition:transform .38s cubic-bezier(.22,1,.36,1);will-change:transform;backface-visibility:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;outline:none}
 .face:focus-visible{box-shadow:inset 0 0 0 2px #fff;border-radius:10px}
 .sw.done .tt{text-decoration:line-through;opacity:.6}
-.al,.ar{position:absolute;top:0;bottom:0;display:flex;opacity:0;transition:opacity .12s}.al{left:0}.ar{right:0}
-.sw.sl .al,.sw.sr .ar{opacity:1}
+.al,.ar{position:absolute;top:0;bottom:0;display:flex;opacity:0;transition:opacity .3s ease}.al{left:0}.ar{right:0}
+.sw.sl .al,.sw.sr .ar{opacity:calc(.15 + var(--p,0)*.85)}.sw.drag .al,.sw.drag .ar,.sw.drag .al button,.sw.drag .ar button,.sw.drag .al svg,.sw.drag .ar svg{transition:none}
 .al button,.ar button{width:76px;min-height:0;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;color:#fff;text-shadow:none;padding:0 4px;line-height:1.2}
-.al button svg,.ar button svg{width:22px;height:22px}
+.al button svg,.ar button svg{width:22px;height:22px;transform:scale(calc(.55 + var(--p,0)*.45));transition:transform .38s cubic-bezier(.22,1,.36,1)}.al button span,.ar button span{opacity:calc(var(--p,0)*1.4 - .4);transition:opacity .3s}
 [data-a=done]{background:#1f9e86}[data-a=imp]{background:#7c5cf0}[data-a=edit]{background:#2f6fe4}[data-a=del]{background:#e0457b}
 .al button:hover,.ar button:hover{filter:brightness(1.12)}
 .meta .ic{display:inline-flex;gap:4px;align-items:center}.meta svg{width:13px;height:13px}.star{color:#c9b8ff}
@@ -555,16 +555,24 @@ $('#dvc').onclick=()=>{$('#dv').hidden=true;viewing=null};
 $('#dva').addEventListener('click',e=>{const it=e.target.closest('.af[data-fid]');if(!it)return;const t=tasks.find(x=>x.id===viewing),m=t&&(t.files||[]).find(x=>x.id===it.dataset.fid);if(m)openFile(m)});
 
 /* ---------- swipe actions ---------- */
-const W=152;let sw=null,openRow=null,noClick=false;
-function setOff(li,x,anim){const f=li.querySelector('.face');f.style.transition=anim===false?'none':'';f.style.transform=x?`translateX(${x}px)`:'';li.classList.toggle('sl',x>0);li.classList.toggle('sr',x<0);li.dataset.off=x;
-  li.querySelectorAll('.al button,.ar button').forEach(b=>b.tabIndex=(x>0&&b.closest('.al'))||(x<0&&b.closest('.ar'))?0:-1)}
+const W=152,EASE='transform .38s cubic-bezier(.22,1,.36,1)';let sw=null,openRow=null,noClick=false,raf=0;
+/* draw a row at offset x: transform only (GPU), classes touched only when the side changes */
+function paint(li,x,drag){const f=li._f||(li._f=li.querySelector('.face'));f.style.transition=drag?'none':EASE;f.style.transform=x?`translate3d(${x}px,0,0)`:'translate3d(0,0,0)';
+  li.style.setProperty('--p',Math.min(1,Math.abs(x)/W).toFixed(3));const side=Math.sign(x);if(li._side!==side){li._side=side;li.classList.toggle('sl',side>0);li.classList.toggle('sr',side<0)}}
+function setOff(li,x,anim){paint(li,x,anim===false);li.classList.toggle('drag',anim===false);li.dataset.off=x;
+  if(anim!==false)li.querySelectorAll('.al button,.ar button').forEach(b=>b.tabIndex=(x>0&&b.closest('.al'))||(x<0&&b.closest('.ar'))?0:-1)}
 const closeRow=()=>{if(openRow&&openRow.isConnected)setOff(openRow,0);openRow=null};
 $('#tb').addEventListener('pointerdown',e=>{const f=e.target.closest('.face');if(!f){return}const li=f.closest('.sw');if(openRow&&openRow!==li)closeRow();
-  sw={li,f,x0:e.clientX,y0:e.clientY,base:+li.dataset.off||0,ax:null,id:e.pointerId,off:+li.dataset.off||0}});
+  const b=+li.dataset.off||0;sw={li,f,x0:e.clientX,y0:e.clientY,base:b,ax:null,id:e.pointerId,off:b,lx:e.clientX,lt:e.timeStamp,vx:0}});
 $('#tb').addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x0,dy=e.clientY-sw.y0;
-  if(!sw.ax){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){sw.ax='x';try{sw.f.setPointerCapture(sw.id)}catch(x){}}else if(Math.abs(dy)>8){sw=null;return}else return}
-  let o=sw.base+dx;if(Math.abs(o)>W)o=Math.sign(o)*(W+(Math.abs(o)-W)*.25);sw.off=o;setOff(sw.li,o,false)});
-const swEnd=()=>{if(!sw)return;if(sw.ax==='x'){const o=sw.off,fin=o>W/2?W:o<-W/2?-W:0;setOff(sw.li,fin);openRow=fin?sw.li:null;noClick=true;if(fin&&ls.get('tt-swiped')!=='1'){ls.set('tt-swiped','1');$('#swh').hidden=true}}sw=null};
+  if(!sw.ax){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)*1.2){sw.ax='x';sw.x0=e.clientX-Math.sign(dx)*1;try{sw.f.setPointerCapture(sw.id)}catch(x){}sw.li.classList.add('drag')}else if(Math.abs(dy)>8){sw=null;return}else return}
+  const dt=e.timeStamp-sw.lt;if(dt>0){const v=(e.clientX-sw.lx)/dt;sw.vx=sw.vx*.6+v*.4}sw.lx=e.clientX;sw.lt=e.timeStamp;
+  let o=sw.base+(e.clientX-sw.x0);const a=Math.abs(o);if(a>W)o=Math.sign(o)*(W+(1-1/((a-W)/W*.55+1))*W*.6);sw.off=o;
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(sw&&sw.ax==='x')paint(sw.li,sw.off,true)})});
+const swEnd=()=>{if(!sw)return;if(raf){cancelAnimationFrame(raf);raf=0}
+  if(sw.ax==='x'){const o=sw.off,v=sw.vx;let fin;
+    const d=o-sw.base;if(Math.abs(v)>.35&&Math.abs(d)>18)fin=v>0?(o<-8?0:W):(o>8?0:-W);else if(sw.base&&Math.sign(d)===-Math.sign(sw.base)&&Math.abs(d)>W*.25)fin=0;else fin=o>W*.33?W:o<-W*.33?-W:0;
+    sw.li.classList.remove('drag');setOff(sw.li,fin);openRow=fin?sw.li:null;noClick=true;if(fin&&ls.get('tt-swiped')!=='1'){ls.set('tt-swiped','1');$('#swh').hidden=true}}sw=null};
 $('#tb').addEventListener('pointerup',swEnd);$('#tb').addEventListener('pointercancel',swEnd);
 $('#tb').addEventListener('click',e=>{const a=e.target.closest('[data-a]');const li=e.target.closest('.sw');if(!li)return;
   if(a){act(a.dataset.a,li.dataset.id);return}
@@ -577,12 +585,15 @@ $('#tb').addEventListener('keydown',e=>{const f=e.target.closest('.face');if(!f)
   else if(e.key==='ArrowLeft'){e.preventDefault();closeRow();setOff(li,-W);openRow=li}
   else if(e.key==='Escape')closeRow()});
 document.addEventListener('pointerdown',e=>{if(openRow&&!openRow.contains(e.target))closeRow()});
+/* collapse a row smoothly, then run the change */
+function collapse(id,go){const li=[...$('#tb').children].find(x=>x.dataset.id===id);if(!li||RM){go();return}
+  li.style.height=li.offsetHeight+'px';li.style.overflow='hidden';li.offsetHeight;li.style.transition='height .28s cubic-bezier(.4,0,.2,1),opacity .22s ease';li.style.height='0px';li.style.opacity='0';setTimeout(go,280)}
 function act(a,id){const t=tasks.find(x=>x.id===id);if(!t)return;closeRow();
   if(a==='done'){const was=t.status;if(was!=='Done'){t.prev=was;t.status='Done'}else t.status=t.prev&&t.prev!=='Done'?t.prev:'In progress';t.updated=stamp().slice(0,16);save();
     toast(t.status==='Done'?'Completed':'Marked as not done',()=>{t.status=was;save()})}
-  else if(a==='imp'){t.important=!t.important;t.updated=stamp().slice(0,16);save();toast(t.important?'Moved to Notes':'Moved back to Tasks',()=>{t.important=!t.important;save()})}
+  else if(a==='imp')collapse(id,()=>{t.important=!t.important;t.updated=stamp().slice(0,16);save();toast(t.important?'Moved to Notes':'Moved back to Tasks',()=>{t.important=!t.important;save()})});
   else if(a==='edit')openForm(t);
-  else if(a==='del'){const i=tasks.indexOf(t);tasks.splice(i,1);save();toast('Deleted “'+t.title.slice(0,40)+'”',()=>{tasks.splice(i,0,t);save()})}}
+  else if(a==='del')collapse(id,()=>{const i=tasks.indexOf(t);if(i<0)return;tasks.splice(i,1);save();toast('Deleted “'+t.title.slice(0,40)+'”',()=>{tasks.splice(i,0,t);save()})})}
 $('#tabI').onclick=()=>{ui.tab=ui.tab==='imp'?'tasks':'imp';render()};
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;render()});
 const setSearch=o=>{$('#sbox').classList.toggle('open',o);$('#sbtn').setAttribute('aria-expanded',o);if(o)$('#q').focus();else if(ui.q){ui.q='';$('#q').value='';render()}};
