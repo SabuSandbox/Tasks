@@ -73,6 +73,7 @@ select option{background:#14132e;color:#fff}input::placeholder,textarea::placeho
 .wnow .cd{font-size:12px;color:var(--mute);white-space:nowrap}
 </style>
 <div class="wrap">
+<div class="topbar" id="topbar" hidden><div class="accw"><button id="acct" class="acct" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg><span id="acn">Sign in</span></button><div class="acm" id="acm" role="menu" hidden><div class="acwho"><b id="acnm"></b><span id="acem"></span></div><button id="aout" role="menuitem">Sign out</button></div></div></div>
 <section class="wid" aria-label="Today at a glance">
   <div class="g clk"><div class="top"><div class="time" id="tm0">--:--</div></div>
     <div class="date" id="dt"></div><div class="hi" id="gr"></div><div class="rule"></div></div>
@@ -84,7 +85,7 @@ select option{background:#14132e;color:#fff}input::placeholder,textarea::placeho
 .panel{margin-top:28px;padding:0 4px}
 .ph{margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
 .ph h1{margin:0;font-weight:400;font-size:clamp(22px,2.4vw,26px);line-height:1.1}
-.sv{color:var(--mute);font-size:14px}.phr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.acct{min-height:36px;font-size:14px;border-radius:99px;padding:0 14px}.acct.on{border-color:transparent;background:rgba(185,166,255,.16)}
+.sv{color:var(--mute);font-size:14px}.phr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.topbar{display:flex;justify-content:center;margin:0 0 10px}.topbar[hidden]{display:none}.accw{position:relative}.acct{display:inline-flex;align-items:center;gap:8px;min-height:38px;font-size:14px;font-weight:600;border-radius:99px;padding:0 16px 0 10px;background:linear-gradient(135deg,rgba(185,166,255,.28),rgba(139,233,255,.22));border-color:rgba(185,166,255,.5)}.acct svg{width:20px;height:20px}.acct.on{background:rgba(255,255,255,.07);border-color:var(--edge);padding-left:5px}.acct .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#120f2e;background:linear-gradient(135deg,#b9a6ff,#8be9ff)}.acct .chev{width:14px;height:14px;opacity:.7}.acm{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:20;min-width:220px;padding:8px;border-radius:16px;background:rgba(20,18,48,.98);border:1px solid var(--edge);box-shadow:0 14px 40px rgba(0,0,0,.55)}.acm[hidden]{display:none}.acwho{padding:6px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:6px;display:grid;gap:2px}.acwho span{font-size:13px;color:var(--mute);overflow-wrap:anywhere}.acm button{width:100%;text-align:left;border:0;background:transparent;border-radius:10px;min-height:42px}.acm button:hover{background:rgba(255,92,138,.15);color:var(--warn)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:16px}
 .sbox{display:none;flex:1 1 200px;min-width:0}.sbox.open{display:block}.sbox input{width:100%;min-height:44px}.tools .phr{min-width:0}#sbtn[aria-expanded=true]{background:rgba(185,166,255,.2)}.ib{width:44px;padding:0;display:grid;place-items:center}.ib svg{width:22px;height:22px}.ib.busy{opacity:.5;cursor:progress}.tools .end{display:flex;gap:10px;margin-left:auto;align-items:center;flex:1 1 auto;justify-content:flex-end;min-width:0}
 table{width:100%;border-collapse:collapse}
@@ -106,7 +107,7 @@ td select{min-height:38px;padding:4px 8px;font-size:15px}
 <main class="g panel">
   <div class="ph"><h1 id="h1">Tasks</h1><div class="tabs"><button class="tab" id="tabC" aria-pressed="false" title="Show calendar">Calendar</button><button class="tab" id="tabI" aria-pressed="false" title="Show notes">Notes <b id="cI">0</b></button></div></div>
   <div class="tools">
-    <div class="phr"><span class="sv" id="sv">Loading…</span><button id="acct" class="acct" hidden>Sign in to sync</button></div>
+    <div class="phr"><span class="sv" id="sv">Loading…</span></div>
     <div class="end"><div class="sbox" id="sbox"><label class="lbl" for="q">Search tasks</label><input id="q" type="search" placeholder="Search tasks, notes and attachments"></div><button id="sbtn" class="ib" title="Search" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button id="xl" class="ib" title="Export to Excel" aria-label="Export to Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M3 8h14M3 12.5h14M8.5 3v14"/><path d="M19.5 13v8M16.5 18l3 3 3-3"/></svg></button><button id="sh" class="ib" title="Share list" aria-label="Share list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button></div>
   </div>
   <ul class="list" id="tb"></ul>
@@ -401,7 +402,7 @@ async function source(){
 }
 async function flush(){
   if(!artReady)return;
-  if(!art){dirty=false;if(!user)sv(fb?'Saved on this device · sign in to sync':'Saved in this browser');return}
+  if(!art){dirty=false;if(!user)sv(fb?'Saved on this device':'Saved in this browser');return}
   dirty=false;
   const json=JSON.stringify(store).replace(/</g,'\\u003c');
   const html=(await source()).replace(/(<script type="application\/json" id="taskdata">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b).replace(/<html[^>]*>/,'<html lang="en">');
@@ -796,8 +797,9 @@ function attach(u){
     sv(snap.metadata.fromCache?'Offline · changes will sync':'Synced · '+stamp().slice(11,16));
   },err=>sv('Sync error ('+err.code+') · saved on this device'));
 }
-function acctUI(){const b=$('#acct');b.hidden=!fb;b.classList.toggle('on',!!user);
-  b.textContent=user?((user.displayName||user.email||'Account').split(/[ @]/)[0]+' · Sign out'):'Sign in to sync';b.title=user?('Signed in as '+(user.email||'')):'Sign in to keep tasks in sync across devices'}
+function acctUI(){const b=$('#acct');$('#topbar').hidden=!fb;b.classList.toggle('on',!!user);$('#acm').hidden=true;b.setAttribute('aria-expanded','false');
+  if(user){const nm=user.displayName||(user.email||'Account').split('@')[0];b.innerHTML=`<span class="av">${esc(nm.trim()[0]||'?').toUpperCase()}</span><span>${esc(nm)}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>`;$('#acnm').textContent=nm;$('#acem').textContent=user.email||'';b.title='Signed in as '+(user.email||nm)}
+  else{b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg><span>Sign in</span>';b.title='Sign in to keep tasks in sync across devices'}}
 async function initCloud(){
   if(!CFG||window.claude)return;
   try{const[{initializeApp},A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
@@ -808,7 +810,10 @@ async function initCloud(){
   }catch(e){console.warn(e);sv('Cloud sync couldn’t load · saved on this device')}
 }
 const aerr=e=>{const m={'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with that email — use Create account.','auth/email-already-in-use':'That email already has an account — use Sign in.','auth/weak-password':'Use at least 6 characters.','auth/invalid-email':'That email doesn’t look right.','auth/unauthorized-domain':'This web address isn’t allowed yet — add it under Firebase › Authentication › Settings › Authorized domains.','auth/operation-not-allowed':'Turn this sign-in method on in Firebase › Authentication › Sign-in method.','auth/network-request-failed':'No connection — try again when you’re online.'};$('#aer').textContent=m[e&&e.code]||('Couldn’t sign in ('+(e&&e.code||'error')+').')};
-$('#acct').onclick=()=>{if(!fb)return;if(user){fb.A.signOut(fb.auth);toast('Signed out · tasks stay on this device')}else{$('#aer').textContent='';$('#ao').hidden=false;$('#ae').focus()}};
+$('#acct').onclick=()=>{if(!fb)return;if(user){const m=$('#acm');m.hidden=!m.hidden;$('#acct').setAttribute('aria-expanded',String(!m.hidden));if(!m.hidden)$('#aout').focus()}else{$('#aer').textContent='';$('#ao').hidden=false;$('#ae').focus()}};
+$('#aout').onclick=()=>{$('#acm').hidden=true;fb.A.signOut(fb.auth);toast('Signed out · tasks stay on this device')};
+document.addEventListener('pointerdown',e=>{if(!$('#acm').hidden&&!e.target.closest('.accw'))$('#acm').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#acm').hidden){$('#acm').hidden=true;$('#acct').focus()}});
 $('#ac').onclick=()=>{$('#ao').hidden=true};
 $('#ag').onclick=async()=>{const{A,auth}=fb,p=new A.GoogleAuthProvider();$('#aer').textContent='';
   try{await A.signInWithPopup(auth,p)}catch(e){if(/popup-blocked|operation-not-supported|cancelled-popup/.test(e.code||''))A.signInWithRedirect(auth,p);else if(e.code!=='auth/popup-closed-by-user')aerr(e)}};
