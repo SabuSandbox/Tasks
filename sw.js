@@ -1,5 +1,5 @@
 // Offline support for Task Tracker. Pages load from the network when online and from this cache when offline.
-const CACHE = 'tasks-v2';
+const CACHE = 'tasks-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './firebase-config.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 const RUNTIME = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|www\.gstatic\.com\/firebasejs)\//;

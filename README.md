@@ -59,6 +59,15 @@ Double-tap in a task's text box and tap the paperclip to attach files, a whole f
 - **Reminders 10 and 5 minutes before** appear as a banner with a chime whenever the app is open. Tap **Turn on reminders** in the calendar to also get system notifications while the app is open or in the background.
 - **When the app is fully closed**, a web app can't wake itself up to notify you. For alerts you can count on, open a task and tap **Add to phone calendar** (or **Add upcoming to phone calendar** in the calendar view). This adds the event to your phone's calendar with alarms 10 and 5 minutes before. **Google Calendar** opens the event in Google Calendar, which uses your default Google reminders.
 
+## More features
+
+- **Repeating tasks:** in a task's schedule, set Repeat (every day, weekday, week, 2 weeks, month or year), or just write it ("pay rent every month on 5th", "gym every day at 7am"). Completing a repeating task creates the next one, and the calendar shows upcoming repeats. **Add to phone calendar** keeps the repeat.
+- **Pin and reorder:** swipe right and tap **Pin** to keep a task at the top. Press and hold a task, then drag it up or down to reorder.
+- **Voice input:** double-tap the text box and tap the mic. It uses your browser's speech recognition (Safari and Chrome). If it's not available, the mic on your phone's keyboard works too.
+- **Writing pad:** double-tap and tap the pen to write or sketch with your finger or Apple Pencil. It's added to the task as an image. On iPad, Apple Pencil's Scribble also turns handwriting into text directly in the text box.
+- **Photo and scan:** in the paperclip menu, **Take a photo** opens the camera. **Scan document** takes one photo per page, cleans the pages up and saves them as a single PDF.
+- **Haptics:** light vibrations on swipes, pins, drags and completions on Android, and taps on iPhone with iOS 18 or later.
+
 ## Weather
 
 On GitHub Pages, the weather card loads live conditions from Open-Meteo (free, no key needed) for your location. The browser asks to use your location once. If you say no, it shows weather for New Delhi.
