@@ -118,7 +118,7 @@ td select{min-height:38px;padding:4px 8px;font-size:15px}
 @media(max-width:600px){.act{width:auto}.act button{display:inline-grid;margin:6px 6px 0 0}.chk{margin:0}}
 </style>
 <main class="g panel">
-  <div class="ph"><h1 id="h1">Tasks</h1><div class="tabs"><button class="tab" id="tabC" aria-pressed="false" title="Show calendar">Calendar</button><button class="tab" id="tabI" aria-pressed="false" title="Show notes">Notes <b id="cI">0</b></button></div></div>
+  <div class="ph"><h1 id="h1">Tasks</h1><div class="tabs"><button class="tab" id="tabC" aria-pressed="false" title="Show calendar">Calendar</button><button class="tab" id="tabS" aria-pressed="false" title="Show support tickets">Support <b id="cS">0</b></button><button class="tab" id="tabI" aria-pressed="false" title="Show notes">Notes <b id="cI">0</b></button></div></div>
   <div class="tools">
     <div class="phr"><span class="sv" id="sv">Loading…</span></div>
     <div class="end"><div class="sbox" id="sbox"><label class="lbl" for="q">Search tasks</label><input id="q" type="search" placeholder="Search tasks, notes and attachments"></div><button id="sbtn" class="ib" title="Search" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button id="xl" class="ib" title="Export to Excel" aria-label="Export to Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M3 8h14M3 12.5h14M8.5 3v14"/><path d="M19.5 13v8M16.5 18l3 3 3-3"/></svg></button><button id="thb" class="ib thb" title="Change theme" aria-label="Change theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><button id="sh" class="ib" title="Share list" aria-label="Share list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button></div>
@@ -168,7 +168,7 @@ textarea{width:100%;resize:vertical}
 .al button:hover,.ar button:hover{filter:brightness(1.12)}
 .meta .ic{display:inline-flex;gap:4px;align-items:center}.meta svg{width:13px;height:13px}.star{color:#c9b8ff}
 .tabs{display:flex;justify-content:flex-end;gap:4px;margin:0}.tab{min-height:38px;font-size:14px;padding:0 14px;border:0;background:transparent;color:var(--mute)}.tab:hover{color:var(--ink);background:rgba(255,255,255,.06)}.tab b{font-weight:600;margin-left:4px;opacity:.7}
-.tab.on{color:var(--ink);background:rgba(var(--c1r),.2)}#tabI,#tabC{font-size:15px;font-weight:600;min-height:40px;padding:0 16px}#tabI b{font-size:13px}
+.tab.on{color:var(--ink);background:rgba(var(--c1r),.2)}#tabI,#tabC,#tabS{font-size:15px;font-weight:600;min-height:40px;padding:0 16px}#tabI b,#tabS b{font-size:13px}
 .swh{margin-top:12px}
 .box{position:relative}.x{position:absolute;top:14px;right:14px;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center}.x svg{width:20px;height:20px}
 .ed h2{font-size:14px;color:var(--mute);margin:0 0 12px;font-weight:400}
@@ -266,18 +266,39 @@ textarea{width:100%;resize:vertical}
 .vx{border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.35}.vx tr td,.vx tr:last-child td{border:1px solid rgba(255,255,255,.18);padding:6px 9px;vertical-align:top;white-space:pre-wrap;word-break:break-word}
 .mini{flex-wrap:wrap;max-width:calc(100% - 8px);border-radius:24px}.mini .msep{width:1px;align-self:stretch;margin:8px 2px;background:var(--line)}.mini .tf{font:600 17px/1 inherit;color:var(--ink)}
 </style>
+<style>
+.supf{margin-top:12px;border:1px solid var(--edge);border-radius:14px;padding:12px;background:rgba(var(--c1r),.06)}.supf[hidden]{display:none}
+.suph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.suph svg{width:18px;height:18px;color:var(--c1)}.suph b{margin-right:auto;font-weight:600}.suph button{min-height:30px;font-size:13px;padding:0 10px}
+.supg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.supg label{display:grid;gap:4px;font-size:12.5px;color:var(--mute)}.supg input,.supg select{min-height:40px;font-size:15px}
+.sch{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.sno{font-weight:600;color:var(--ink)}
+.sst{padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(var(--c2r),.16);color:var(--c2)}
+.sst.s1{background:rgba(var(--c1r),.2);color:var(--c1)}.sst.s2{background:rgba(251,191,36,.16);color:#fbbf24}.sst.s3{background:rgba(244,114,182,.16);color:#f472b6}.sst.s4{background:rgba(74,222,128,.14);color:#4ade80}
+.vsup{margin:4px 0 14px;border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 16px}.vsup[hidden]{display:none}
+.vsup div{display:grid;gap:2px;min-width:0}.vsup small{font-size:12px;color:var(--mute)}.vsup span,.vsup a{overflow-wrap:anywhere}.vsup select{min-height:36px;font-size:14px}
+</style>
 <div class="ov" id="fo" hidden><form class="g box ed" id="f" autocomplete="off" style="width:min(680px,100%)">
   <button type="button" class="x" id="fc" aria-label="Close (changes are saved)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2 id="ft">New task</h2>
   <div class="tawrap">
     <label class="lbl" for="t1">Task</label>
     <textarea id="t1" class="big-in" placeholder="Write your task… The first line becomes the title.&#10;&#10;Double-tap here for bullets, subtasks and attachments."></textarea>
-    <div class="mini" id="mini" hidden><button type="button" class="tf" id="mfb" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button><button type="button" class="tf" id="mfi" title="Italic (Ctrl+I)" aria-label="Italic"><i style="font-family:Georgia,serif">I</i></button><button type="button" class="tf" id="mfu" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button><span class="msep"></span><button type="button" id="mb" title="Bullet point" aria-label="Add a bullet point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="7" r="1.6" fill="currentColor"/><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="5" cy="17" r="1.6" fill="currentColor"/><path d="M10 7h10M10 12h10M10 17h10"/></svg></button><button type="button" id="ms" title="Subtask" aria-label="Add a subtask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="mc" title="Schedule" aria-label="Schedule with a date and time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.2v2.6l1.8 1.2"/></svg></button><button type="button" id="mv" title="Voice input" aria-label="Voice input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="button" id="mp" title="Writing pad" aria-label="Open the writing pad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.6L15.6 5a2.1 2.1 0 0 1 3 3L8.2 18.4z"/><path d="M13.5 7l3 3"/><path d="M14 20h6"/></svg></button><button type="button" id="mt" title="Table" aria-label="Insert a table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10M15 9.5v10"/></svg></button><button type="button" id="ma" title="Attach" aria-label="Attach a file, folder or link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7-7L13 4.5a3.3 3.3 0 0 1 4.7 4.7l-7.8 7.8a1.7 1.7 0 0 1-2.4-2.4L14.6 7.5"/></svg></button></div>
+    <div class="mini" id="mini" hidden><button type="button" class="tf" id="mfb" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button><button type="button" class="tf" id="mfi" title="Italic (Ctrl+I)" aria-label="Italic"><i style="font-family:Georgia,serif">I</i></button><button type="button" class="tf" id="mfu" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button><span class="msep"></span><button type="button" id="mb" title="Bullet point" aria-label="Add a bullet point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="7" r="1.6" fill="currentColor"/><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="5" cy="17" r="1.6" fill="currentColor"/><path d="M10 7h10M10 12h10M10 17h10"/></svg></button><button type="button" id="ms" title="Subtask" aria-label="Add a subtask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="mc" title="Schedule" aria-label="Schedule with a date and time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.2v2.6l1.8 1.2"/></svg></button><button type="button" id="mv" title="Voice input" aria-label="Voice input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="button" id="mp" title="Writing pad" aria-label="Open the writing pad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.6L15.6 5a2.1 2.1 0 0 1 3 3L8.2 18.4z"/><path d="M13.5 7l3 3"/><path d="M14 20h6"/></svg></button><button type="button" id="msup" title="Support ticket details" aria-label="Add support ticket details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5v-1.8a7.5 7.5 0 0 1 15 0v1.8"/><rect x="3.5" y="13" width="4" height="6" rx="1.6"/><rect x="16.5" y="13" width="4" height="6" rx="1.6"/><path d="M18.5 19a3.5 3.5 0 0 1-3.5 2.5h-2"/></svg></button><button type="button" id="mt" title="Table" aria-label="Insert a table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10M15 9.5v10"/></svg></button><button type="button" id="ma" title="Attach" aria-label="Attach a file, folder or link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7-7L13 4.5a3.3 3.3 0 0 1 4.7 4.7l-7.8 7.8a1.7 1.7 0 0 1-2.4-2.4L14.6 7.5"/></svg></button></div>
     <div class="amenu" id="amenu" hidden><button type="button" id="aCam">Take a photo</button><button type="button" id="aScan">Scan document</button><button type="button" id="aFile">Attach files or documents</button><button type="button" id="aFolder">Attach a folder</button><button type="button" id="aLink">Add a link</button></div>
   </div>
   <button type="button" class="vbar" id="vbar" hidden><span class="dot"></span><span id="vtx">Listening…</span><b>Stop</b></button>
   <button type="button" class="sugg" id="sugg" hidden></button>
   <div class="schip" id="schip" hidden></div>
+  <div class="supf" id="supf" hidden>
+    <div class="suph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5v-1.8a7.5 7.5 0 0 1 15 0v1.8"/><rect x="3.5" y="13" width="4" height="6" rx="1.6"/><rect x="16.5" y="13" width="4" height="6" rx="1.6"/><path d="M18.5 19a3.5 3.5 0 0 1-3.5 2.5h-2"/></svg><b>Support ticket</b><button type="button" id="supx" title="Remove the ticket details from this task">Remove</button></div>
+    <div class="supg">
+      <label>Ticket no.<input id="sNo" maxlength="60" autocomplete="off" placeholder="e.g. INC0012345"></label>
+      <label>Raised with<input id="sWith" maxlength="80" autocomplete="off" list="sWithL" placeholder="IT helpdesk, vendor, bank…"></label>
+      <label>Raised on<input id="sOn" type="date"></label>
+      <label>Status<select id="sSt"></select></label>
+      <label>Support contact<input id="sCon" maxlength="120" autocomplete="off" placeholder="Name, email or phone"></label>
+      <label>Ticket link<input id="sUrl" type="url" inputmode="url" maxlength="500" placeholder="https://…"></label>
+    </div><datalist id="sWithL"></datalist>
+  </div>
   <div class="sched" id="sched" hidden>
     <div class="srow"><label>Date<input type="date" id="sd"></label><label>Start<input type="time" id="st"></label><label>End<input type="time" id="se"></label></div>
     <label class="srow3">Repeat<select id="srp"><option value="">Never</option><option value="day">Every day</option><option value="weekday">Every weekday (Mon–Fri)</option><option value="week">Every week</option><option value="week2">Every 2 weeks</option><option value="month">Every month</option><option value="year">Every year</option></select></label>
@@ -308,6 +329,7 @@ textarea{width:100%;resize:vertical}
   <button class="x" id="dvc" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="vtags" id="dvg"></div>
   <h2 id="dvt"></h2>
+  <div class="vsup" id="dvsup" hidden></div>
   <div class="vwhen" id="dvw" hidden></div>
   <div class="dvb" id="dvb"></div>
   <div class="vtbls" id="dvt2"></div>
@@ -438,9 +460,9 @@ function sorted(list){
 }
 function visible(){
   const q=ui.q.trim().toLowerCase();
-  return sorted(tasks.filter(t=>(ui.tab==='imp'?!!t.important:!t.important)&&(!ui.kind||t.kind===ui.kind)&&(!ui.prio||t.prio===ui.prio)&&
+  return sorted(tasks.filter(t=>(ui.tab==='imp'?!!t.important:ui.tab==='sup'?!t.important&&!!t.sup:!t.important&&!t.sup)&&(!ui.kind||t.kind===ui.kind)&&(!ui.prio||t.prio===ui.prio)&&
     (!ui.status||(ui.status==='open'?t.status!=='Done':ui.status==='late'?isLate(t):ui.status==='week'?inWeek(t):t.status===ui.status))&&
-    (!q||(t.title+' '+t.remarks+' '+(t.subs||[]).map(x=>x.text).join(' ')+' '+(t.files||[]).map(x=>x.name).join(' ')+' '+(t.tables||[]).map(tb=>tb.rows.map(r=>r.c.join(' ')).join(' ')).join(' ')).toLowerCase().includes(q))));
+    (!q||(t.title+' '+t.remarks+' '+(t.sup?Object.values(t.sup).join(' ')+' ':'')+(t.subs||[]).map(x=>x.text).join(' ')+' '+(t.files||[]).map(x=>x.name).join(' ')+' '+(t.tables||[]).map(tb=>tb.rows.map(r=>r.c.join(' ')).join(' ')).join(' ')).toLowerCase().includes(q))));
 }
 const keepUI=()=>ls.set(KEY+'-ui',JSON.stringify({kind:ui.kind,status:ui.status,prio:ui.prio,sort:ui.sort,h12:ui.h12,tab:ui.tab}));
 function ensureOrder(){const miss=tasks.filter(t=>t.order==null);if(!miss.length)return;const dk=t=>t.due||'9999';const mx=Math.max(0,...tasks.filter(t=>t.order!=null).map(t=>t.order));
@@ -452,11 +474,11 @@ function render(){ensureOrder();
     return `<li class="sw${dn?' done':''}${t.pinned?' pinned':''}" data-id="${esc(t.id)}">
 <div class="al"><button data-a="done" tabindex="-1">${IC.done}<span>${dn?'Undo':'Complete'}</span></button><button data-a="pin" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 4 3v2h-5v5l-1 1-1-1v-5H6v-2l4-3z"/></svg><span>${t.pinned?'Unpin':'Pin'}</span></button><button data-a="imp" tabindex="-1">${IC.imp}<span>${t.important?'Move to tasks':'Notes'}</span></button></div>
 <div class="ar"><button data-a="edit" tabindex="-1">${IC.edit}<span>Update</span></button><button data-a="del" tabindex="-1">${IC.del}<span>Delete</span></button></div>
-<div class="face" tabindex="0" role="button" aria-label="${esc(plain(t.title))}. Press Enter to open, arrow keys for actions"><span class="tt">${t.pinned?'<span class="pinic" title="Pinned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 4 3v2h-5v5l-1 1-1-1v-5H6v-2l4-3z"/></svg></span>':''}${rich(t.title)}</span>${t.remarks?`<span class="rm1">${rich(t.remarks.replace(/^\s*•\s*/,'').replace(/\s*\n\s*(•\s*)?/g,' · '))}</span>`:''}<span class="meta">${t.when?`<span class="when${t.when.meeting?' mt':''}">${esc(whenShort(t.when))}${t.when.rep?'<span class="repic" title="Repeats"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 3l3 3-3 3\"/><path d=\"M4 11V9a3 3 0 0 1 3-3h13\"/><path d=\"M7 21l-3-3 3-3\"/><path d=\"M20 13v2a3 3 0 0 1-3 3H4\"/></svg></span>':''}</span>`:''}${subs.length?`<span class="sb${sd===subs.length?' all':''}">${sd}/${subs.length} subtasks</span>`:''}${(t.tables||[]).length?`<span class="ic" title="Tables"><svg class="clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10M15 9.5v10"/></svg>${t.tables.length}</span>`:''}${nf?`<span class="ic"><svg class="clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7-7L13 4.5a3.3 3.3 0 0 1 4.7 4.7l-7.8 7.8a1.7 1.7 0 0 1-2.4-2.4L14.6 7.5"/></svg>${nf}</span>`:''}${late?'<span class="flag">Overdue</span>':''}${t.sample?'<span>Sample task</span>':''}</span></div></li>`}).join('');
-  $('#cI').textContent=tasks.filter(t=>t.important).length;
-  $('#tabI').classList.toggle('on',ui.tab==='imp');$('#tabI').setAttribute('aria-pressed',ui.tab==='imp');$('#tabI').title=ui.tab==='imp'?'Back to tasks':'Show notes';$('#h1').textContent=ui.tab==='imp'?'Notes':ui.tab==='cal'?'Calendar':'Tasks';$('#tabC').classList.toggle('on',ui.tab==='cal');$('#tabC').setAttribute('aria-pressed',ui.tab==='cal');$('#tabC').title=ui.tab==='cal'?'Back to tasks':'Show calendar';
+<div class="face" tabindex="0" role="button" aria-label="${esc(plain(t.title))}. Press Enter to open, arrow keys for actions"><span class="tt">${t.pinned?'<span class="pinic" title="Pinned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 4 3v2h-5v5l-1 1-1-1v-5H6v-2l4-3z"/></svg></span>':''}${rich(t.title)}</span>${t.remarks?`<span class="rm1">${rich(t.remarks.replace(/^\s*•\s*/,'').replace(/\s*\n\s*(•\s*)?/g,' · '))}</span>`:''}<span class="meta">${t.sup?supChip(t.sup):''}${t.when?`<span class="when${t.when.meeting?' mt':''}">${esc(whenShort(t.when))}${t.when.rep?'<span class="repic" title="Repeats"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 3l3 3-3 3\"/><path d=\"M4 11V9a3 3 0 0 1 3-3h13\"/><path d=\"M7 21l-3-3 3-3\"/><path d=\"M20 13v2a3 3 0 0 1-3 3H4\"/></svg></span>':''}</span>`:''}${subs.length?`<span class="sb${sd===subs.length?' all':''}">${sd}/${subs.length} subtasks</span>`:''}${(t.tables||[]).length?`<span class="ic" title="Tables"><svg class="clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10M15 9.5v10"/></svg>${t.tables.length}</span>`:''}${nf?`<span class="ic"><svg class="clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7-7L13 4.5a3.3 3.3 0 0 1 4.7 4.7l-7.8 7.8a1.7 1.7 0 0 1-2.4-2.4L14.6 7.5"/></svg>${nf}</span>`:''}${late?'<span class="flag">Overdue</span>':''}${t.sample?'<span>Sample task</span>':''}</span></div></li>`}).join('');
+  $('#cI').textContent=tasks.filter(t=>t.important).length;$('#cS').textContent=tasks.filter(t=>t.sup&&!t.important&&!supClosed(t)).length;$('#tabS').classList.toggle('on',ui.tab==='sup');$('#tabS').setAttribute('aria-pressed',ui.tab==='sup');$('#tabS').title=ui.tab==='sup'?'Back to tasks':'Show support tickets';
+  $('#tabI').classList.toggle('on',ui.tab==='imp');$('#tabI').setAttribute('aria-pressed',ui.tab==='imp');$('#tabI').title=ui.tab==='imp'?'Back to tasks':'Show notes';$('#h1').textContent=ui.tab==='imp'?'Notes':ui.tab==='sup'?'Support':ui.tab==='cal'?'Calendar':'Tasks';$('#tabC').classList.toggle('on',ui.tab==='cal');$('#tabC').setAttribute('aria-pressed',ui.tab==='cal');$('#tabC').title=ui.tab==='cal'?'Back to tasks':'Show calendar';
   const em=$('#em');em.hidden=v.length>0;
-  em.textContent=ui.q.trim()?'No tasks match your search.':ui.tab==='imp'?'No notes yet. Swipe a task right and tap Notes to keep it here. Tap Notes above to go back to your tasks.':'No tasks yet. Tap the + button to add your first one.';
+  em.textContent=ui.q.trim()?'No tasks match your search.':ui.tab==='sup'?'No support tickets yet. Tap the + button to log one you’ve raised, or add ticket details to any task from the editor toolbar.':ui.tab==='imp'?'No notes yet. Swipe a task right and tap Notes to keep it here. Tap Notes above to go back to your tasks.':'No tasks yet. Tap the + button to add your first one.';
   $('#swh').hidden=!v.length||ls.get('tt-swiped')==='1';
   $('#smp').hidden=!tasks.some(t=>t.sample);
   if(typeof renderUp==='function')renderUp();
@@ -547,22 +569,23 @@ function subRow(x){const li=document.createElement('li');li.innerHTML=`<input ty
 const drawAtt=()=>{$('#fat').innerHTML=attHTML(draft,true)};
 function openForm(t){editing=t||null;draft=JSON.parse(JSON.stringify(t&&t.files||[]));removed=[];
   $('#ft').textContent=t?'Update task':'New task';$('#ferr').textContent='';$('#mini').hidden=$('#amenu').hidden=$('#lrow').hidden=true;
-  $('#t1').value=t?(t.title+(t.remarks?'\n'+t.remarks:'')):'';$('#subs').innerHTML='';(t&&t.subs||[]).forEach(subRow);drawAtt();$('#tbls').innerHTML='';(t&&t.tables||[]).forEach(x=>addTable(x));draftWhen=t&&t.when?{...t.when}:null;sugOff=false;$('#sched').hidden=true;drawWhen();
+  supFill(t?t.sup:(ui.tab==='sup'?{}:null));$('#t1').value=t?(t.title+(t.remarks?'\n'+t.remarks:'')):'';$('#subs').innerHTML='';(t&&t.subs||[]).forEach(subRow);drawAtt();$('#tbls').innerHTML='';(t&&t.tables||[]).forEach(x=>addTable(x));draftWhen=t&&t.when?{...t.when}:null;sugOff=false;$('#sched').hidden=true;drawWhen();
   $('#dv').hidden=true;$('#fo').hidden=false;$('#t1').focus()}
 function readEditor(){const lines=$('#t1').value.replace(/\s+$/,'').split('\n');while(lines.length&&!lines[0].trim())lines.shift();
   const title=(lines.shift()||'').replace(/^\s*•\s*/,'').trim().slice(0,200);
   const subs=[...$('#subs').children].map(li=>({id:li.dataset.sid,text:li.querySelector('[type=text]').value.trim(),done:li.querySelector('.chk').checked})).filter(x=>x.text);
-  return{title,remarks:lines.join('\n').trim(),subs,files:draft.filter(m=>!m.busy).map(({busy,...m})=>m),when:draftWhen||null,tables:readTables()}}
+  return{title,remarks:lines.join('\n').trim(),subs,files:draft.filter(m=>!m.busy).map(({busy,...m})=>m),when:draftWhen||null,tables:readTables(),sup:supRead()}}
 let closing=false;
 async function closeForm(){if($('#fo').hidden||closing)return;closing=true;stopVoice();
   if(pending.size){$('#ferr').textContent='Finishing uploads…';await Promise.allSettled([...pending])}
   const d=readEditor(),cur=editing&&tasks.find(x=>x.id===editing.id);
+  if(!d.title&&d.sup&&(d.sup.no||d.sup.with))d.title='Ticket '+(d.sup.no||'')+(d.sup.with?' · '+d.sup.with:'');
   if(!d.title&&(d.subs.length||d.files.length||d.tables.length))d.title=cur?cur.title:'Untitled task';
   $('#fo').hidden=true;closing=false;
   if(cur){if(!d.title){toast('A task can’t be empty, so the earlier text was kept')}else{
-      const before=JSON.stringify({t:cur.title,r:cur.remarks||'',s:cur.subs||[],f:cur.files||[],w:cur.when||null,tb:cur.tables||[]}),after=JSON.stringify({t:d.title,r:d.remarks,s:d.subs,f:d.files,w:d.when,tb:d.tables});const hadW=!!cur.when;
-      if(before!==after){Object.assign(cur,d,{updated:stamp().slice(0,16)});if(d.when)cur.due=d.when.date;else if(hadW)cur.due='';delete cur.sample;save();toast('Task updated')}}}
-  else if(d.title){tasks.push({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:'To do',prio:'Medium',status:'Not started',due:'',created:stamp().slice(0,16),updated:stamp().slice(0,16),...d,due:d.when?d.when.date:'',order:Math.min(0,...tasks.map(t=>t.order==null?0:t.order))-1});haptic();save();toast(d.when?'Task added and scheduled':'Task added')}
+      const before=JSON.stringify({t:cur.title,r:cur.remarks||'',s:cur.subs||[],f:cur.files||[],w:cur.when||null,tb:cur.tables||[],sp:cur.sup||null}),after=JSON.stringify({t:d.title,r:d.remarks,s:d.subs,f:d.files,w:d.when,tb:d.tables,sp:d.sup});const hadW=!!cur.when;
+      if(before!==after){Object.assign(cur,d,{updated:stamp().slice(0,16)});if(!d.sup)delete cur.sup;supStatus(cur);if(d.when)cur.due=d.when.date;else if(hadW)cur.due='';delete cur.sample;save();toast('Task updated')}}}
+  else if(d.title){tasks.push({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:'To do',prio:'Medium',status:'Not started',due:'',created:stamp().slice(0,16),updated:stamp().slice(0,16),...d,...(d.sup?{}:{sup:undefined}),due:d.when?d.when.date:'',order:Math.min(0,...tasks.map(t=>t.order==null?0:t.order))-1});{const n=tasks[tasks.length-1];if(!n.sup)delete n.sup;supStatus(n)}haptic();save();toast(n0(d))}
   else for(const m of draft)delFile(m);
   for(const m of removed)delFile(m);editing=null;draft=null;removed=[]}
 $('#fc').onclick=closeForm;
@@ -627,7 +650,7 @@ $('#f').addEventListener('submit',e=>e.preventDefault());
 let viewing=null;
 function openDetail(id){const t=tasks.find(x=>x.id===id);if(!t)return;viewing=id;
   $('#dvg').innerHTML=(t.status==='Done'?'<span class="vtag d">Completed</span>':'')+(t.important?'<span class="vtag i">Note</span>':'')+(isLate(t)?'<span class="vtag o">Overdue</span>':'');
-  $('#dvt').innerHTML=rich(t.title);drawViewWhen(t);$('#dvb').innerHTML=rich(t.remarks||'');
+  $('#dvt').innerHTML=rich(t.title);drawViewSup(t);drawViewWhen(t);$('#dvb').innerHTML=rich(t.remarks||'');
   $('#dvs').innerHTML=(t.subs||[]).map(x=>`<li><span class="bx${x.done?' on':''}">${x.done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</span><span class="${x.done?'x':''}">${rich(x.text)}</span></li>`).join('');
   $('#dvt2').innerHTML=(t.tables||[]).map(tableHTML).join('');$('#dva').innerHTML=attHTML(t.files||[],false);
   $('#dvm').textContent='Created '+(t.created||'—')+(t.updated&&t.updated!==t.created?' · Updated '+t.updated:'');
@@ -698,18 +721,20 @@ document.addEventListener('pointerdown',e=>{if(openRow&&!openRow.contains(e.targ
 function collapse(id,go){const li=[...$('#tb').children].find(x=>x.dataset.id===id);if(!li||RM){go();return}
   li.style.height=li.offsetHeight+'px';li.style.overflow='hidden';li.offsetHeight;li.style.transition='height .28s cubic-bezier(.4,0,.2,1),opacity .22s ease';li.style.height='0px';li.style.opacity='0';setTimeout(go,280)}
 function act(a,id){const t=tasks.find(x=>x.id===id);if(!t)return;closeRow();haptic(a==='del'?'strong':'');
-  if(a==='done'){const was=t.status;let nx=null;
+  if(a==='done'){const was=t.status,wasS=t.sup&&t.sup.st;let nx=null;
     if(was!=='Done'){t.prev=was;t.status='Done';if(t.when&&t.when.rep&&!t.spawned){const nd=nextOcc(t.when);const c=JSON.parse(JSON.stringify(t));
         nx={...c,id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),status:'Not started',created:stamp().slice(0,16),updated:stamp().slice(0,16),when:{...c.when,date:nd},due:nd,subs:(c.subs||[]).map(x=>({...x,done:false}))};
         delete nx.prev;delete nx.spawned;delete nx.sample;tasks.push(nx);t.spawned=nx.id}}
     else{t.status=t.prev&&t.prev!=='Done'?t.prev:'In progress';if(t.spawned){const n=tasks.find(x=>x.id===t.spawned);if(n&&n.created===n.updated&&n.status!=='Done')tasks.splice(tasks.indexOf(n),1);delete t.spawned}}
+    if(t.sup){t.sup.st=t.status==='Done'?'Resolved':SUP_DONE.includes(wasS)?'In progress':wasS}
     t.updated=stamp().slice(0,16);save();
-    toast(t.status==='Done'?(nx?'Completed · next: '+dayWord(nx.when.date)+(nx.when.time?' '+t12(nx.when.time):''):'Completed'):'Marked as not done',()=>{t.status=was;if(nx){const i=tasks.indexOf(nx);if(i>=0)tasks.splice(i,1);delete t.spawned}save()})}
+    toast(t.status==='Done'?(nx?'Completed · next: '+dayWord(nx.when.date)+(nx.when.time?' '+t12(nx.when.time):''):'Completed'):'Marked as not done',()=>{t.status=was;if(t.sup)t.sup.st=wasS;if(nx){const i=tasks.indexOf(nx);if(i>=0)tasks.splice(i,1);delete t.spawned}save()})}
   else if(a==='pin'){t.pinned=!t.pinned;t.updated=stamp().slice(0,16);save();toast(t.pinned?'Pinned to top':'Unpinned',()=>{t.pinned=!t.pinned;save()})}
   else if(a==='imp')collapse(id,()=>{t.important=!t.important;t.updated=stamp().slice(0,16);save();toast(t.important?'Moved to Notes':'Moved back to Tasks',()=>{t.important=!t.important;save()})});
   else if(a==='edit')openForm(t);
   else if(a==='del')collapse(id,()=>{const i=tasks.indexOf(t);if(i<0)return;tasks.splice(i,1);save();toast('Deleted “'+t.title.slice(0,40)+'”',()=>{tasks.splice(i,0,t);save()})})}
 $('#tabI').onclick=()=>{ui.tab=ui.tab==='imp'?'tasks':'imp';render()};
+$('#tabS').onclick=()=>{ui.tab=ui.tab==='sup'?'tasks':'sup';render()};
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;render()});
 const setSearch=o=>{$('#sbox').classList.toggle('open',o);$('#sbtn').setAttribute('aria-expanded',o);if(o)$('#q').focus();else if(ui.q){ui.q='';$('#q').value='';render()}};
 $('#sbtn').onclick=()=>setSearch(!$('#sbox').classList.contains('open'));
@@ -963,6 +988,27 @@ function setTheme(t){document.documentElement.dataset.th=t;try{localStorage.setI
 setTheme(document.documentElement.dataset.th in THEMES?document.documentElement.dataset.th:'midnight');
 $('#thb').onclick=()=>{const t=document.documentElement.dataset.th==='midnight'?'galaxy':'midnight';setTheme(t);haptic('light');toast('Theme: '+THEMES[t])};
 
+/* ---------- support tickets: a task with t.sup = {no, with, on, st, con, url} ---------- */
+const SUP_ST=['Open','In progress','Waiting on support','Waiting on me','Resolved','Closed'],SUP_DONE=['Resolved','Closed'];
+const supClosed=t=>SUP_DONE.includes(t.sup.st);
+const supCls=st=>({'In progress':'s1','Waiting on support':'s2','Waiting on me':'s3','Resolved':'s4','Closed':'s4'})[st]||'';
+const supAge=d=>{if(!d)return'';const n=Math.round((new Date(today()+'T00:00')-new Date(d+'T00:00'))/864e5);return n<=0?'raised today':n===1?'raised yesterday':'raised '+n+' days ago'};
+function supChip(x){return `<span class="sch">${x.no?`<span class="sno">#${esc(x.no.replace(/^#/,''))}</span>`:''}${x.with?`<span>${esc(x.with)}</span>`:''}<span class="sst ${supCls(x.st)}">${esc(x.st||'Open')}</span>${x.on&&!SUP_DONE.includes(x.st)?`<span>${supAge(x.on)}</span>`:''}</span>`}
+const supLine=x=>[x.no?'Ticket '+x.no:'Support ticket',x.with&&'with '+x.with,x.on&&'raised '+x.on,x.st||'Open',x.con&&'contact '+x.con,x.url].filter(Boolean).join(' · ');
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+$('#sSt').innerHTML=SUP_ST.map(x=>`<option>${x}</option>`).join('');
+function supFill(x){$('#supf').hidden=!x;x=x||{};$('#sNo').value=x.no||'';$('#sWith').value=x.with||'';$('#sOn').value=x.on||today();$('#sSt').value=x.st||'Open';$('#sCon').value=x.con||'';$('#sUrl').value=x.url||'';
+  $('#sWithL').innerHTML=[...new Set(tasks.map(t=>t.sup&&t.sup.with).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}
+function supRead(){if($('#supf').hidden)return null;let u=$('#sUrl').value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+  return{no:$('#sNo').value.trim(),with:$('#sWith').value.trim(),on:$('#sOn').value||today(),st:$('#sSt').value,con:$('#sCon').value.trim(),url:u}}
+function supStatus(t){if(!t.sup)return;if(SUP_DONE.includes(t.sup.st)){if(t.status!=='Done'){t.prev=t.status;t.status='Done'}}else if(t.status==='Done')t.status=t.sup.st==='Open'?'Not started':'In progress';else if(t.status==='Not started'&&t.sup.st!=='Open')t.status='In progress'}
+const n0=d=>d.sup?'Support ticket added':d.when?'Task added and scheduled':'Task added';
+$('#msup').onclick=()=>{$('#mini').hidden=true;if($('#supf').hidden)supFill({});$('#sNo').focus();$('#supf').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('#supx').onclick=()=>{$('#supf').hidden=true;toast('Ticket details removed',()=>{$('#supf').hidden=false})};
+function drawViewSup(t){const x=t.sup,b=$('#dvsup');b.hidden=!x;if(!x)return;const u=safeUrl(x.url);
+  b.innerHTML=`<div><small>Ticket no.</small><span class="sno">${esc(x.no||'—')}</span></div><div><small>Raised with</small><span>${esc(x.with||'—')}</span></div><div><small>Raised on</small><span>${x.on?esc(pd(x.on).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))+' · '+supAge(x.on):'—'}</span></div><div><small>Status</small><select id="dvsst" aria-label="Ticket status">${SUP_ST.map(v=>`<option${v===(x.st||'Open')?' selected':''}>${v}</option>`).join('')}</select></div>${x.con?`<div><small>Support contact</small><span>${esc(x.con)}</span></div>`:''}${u?`<div><small>Ticket link</small><a href="${esc(u)}" target="_blank" rel="noopener">Open ticket ↗</a></div>`:''}`;
+  $('#dvsst').onchange=e=>{x.st=e.target.value;supStatus(t);t.updated=stamp().slice(0,16);save();render();haptic('light');toast('Ticket marked '+x.st.toLowerCase())}}
+
 /* ---------- text formatting: **bold**  *italic*  __underline__ ---------- */
 const plain=v=>String(v||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/(^|[^*\w])\*(?![\s*])([^*\n]+?)\*(?![*\w])/gm,'$1$2');
 const rich=v=>esc(v).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<u>$1</u>').replace(/(^|[^*\w])\*(?![\s*])([^*\n]+?)\*(?![*\w])/gm,'$1<i>$2</i>');
@@ -1074,7 +1120,7 @@ let xlP=null;
 const loadXL=()=>xlP||(xlP=new Promise((res,rej)=>{if(window.XLSX)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>{xlP=null;rej()};document.head.appendChild(s)}));
 setTimeout(()=>loadXL().catch(()=>{}),1500);
 function buildXL(){
-  const rows=sorted(tasks).map(t=>({'Task':plain(t.title),'Remarks':[plain(t.remarks||''),...(t.subs||[]).map(x=>(x.done?'[x] ':'[ ] ')+plain(x.text)),...(t.tables||[]).map(tableText)].filter(Boolean).join('\n'),'Scheduled on':t.when?whenLong(t.when)+(t.when.meeting?' (meeting)':''):''}));
+  const rows=sorted(tasks).map(t=>({'Task':plain(t.title),'Remarks':[t.sup?supLine(t.sup):'',plain(t.remarks||''),...(t.subs||[]).map(x=>(x.done?'[x] ':'[ ] ')+plain(x.text)),...(t.tables||[]).map(tableText)].filter(Boolean).join('\n'),'Scheduled on':t.when?whenLong(t.when)+(t.when.meeting?' (meeting)':''):''}));
   const ws=XLSX.utils.json_to_sheet(rows,{header:['Task','Remarks','Scheduled on']});
   ws['!cols']=[{wch:42},{wch:60},{wch:44}];
   if(rows.length)ws['!autofilter']={ref:'A1:C'+(rows.length+1)};
@@ -1100,7 +1146,7 @@ function shareText(incDone){
   const list=sorted(tasks).filter(t=>incDone||t.status!=='Done');
   const open=tasks.filter(t=>t.status!=='Done').length;
   let s='Task list — '+fmt(today())+'\n'+list.length+' task'+(list.length===1?'':'s')+' ('+open+' open, '+tasks.filter(isLate).length+' overdue)\n';
-  list.forEach((t,i)=>{s+='\n'+(i+1)+'. '+(t.pinned?'📌 ':'')+(t.important?'★ ':'')+plain(t.title)+(t.when?'\n   📅 '+whenLong(t.when)+(t.when.meeting?' · Meeting':''):'')+'\n   '+t.prio+' priority · '+t.status+' · '+t.kind+(t.due?' · Due '+fmt(t.due)+(isLate(t)?' (overdue)':''):'')+(t.remarks?'\n   '+plain(t.remarks).replace(/\n/g,'\n   '):'')+(t.subs||[]).map(x=>'\n   '+(x.done?'[x] ':'[ ] ')+x.text).join('')+(t.tables||[]).map(tb=>'\n   '+tableText(tb).replace(/\n/g,'\n   ')).join('')+(t.files||[]).map(x=>'\n   📎 '+(x.store==='link'?x.url:x.name)).join('')+'\n'});
+  list.forEach((t,i)=>{s+='\n'+(i+1)+'. '+(t.pinned?'📌 ':'')+(t.important?'★ ':'')+plain(t.title)+(t.sup?'\n   🎫 '+supLine(t.sup):'')+(t.when?'\n   📅 '+whenLong(t.when)+(t.when.meeting?' · Meeting':''):'')+'\n   '+t.prio+' priority · '+t.status+' · '+t.kind+(t.due?' · Due '+fmt(t.due)+(isLate(t)?' (overdue)':''):'')+(t.remarks?'\n   '+plain(t.remarks).replace(/\n/g,'\n   '):'')+(t.subs||[]).map(x=>'\n   '+(x.done?'[x] ':'[ ] ')+x.text).join('')+(t.tables||[]).map(tb=>'\n   '+tableText(tb).replace(/\n/g,'\n   ')).join('')+(t.files||[]).map(x=>'\n   📎 '+(x.store==='link'?x.url:x.name)).join('')+'\n'});
   return s;
 }
 function fillShare(){
